@@ -1,0 +1,23 @@
+{
+  "name": "KBO Tools",
+  "short_name": "KBO Tools",
+  "description": "홈: 자이언츠/타이거즈/티켓베이, 계산기 & 이익 계산기, 평균 시세 검색 (PWA)",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#14b8a6",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

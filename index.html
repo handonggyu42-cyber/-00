@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KBO Tools">
+  <meta name="theme-color" content="#14b8a6">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>KBO Tools</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title">
+        KBO Tools <span class="badge">BETA</span>
+      </div>
+      <div class="sub">홈: 자이언츠 · 타이거즈 · 티켓베이 | 도구: 계산기 · 이익계산기 | 평균 시세: 검색 & 카드</div>
+    </header>
+
+    <main class="content">
+      <!-- HOME -->
+      <section class="section" data-screen="home">
+        <h2>홈</h2>
+        <div class="row">
+          <a class="cardbtn" data-url="https://ticket.giantsclub.com/loginForm.do">
+            <span class="logo">G</span>
+            <span>자이언츠</span>
+          </a>
+          <a class="cardbtn" data-url="https://tigers.co.kr/ticket/reservation">
+            <span class="logo">T</span>
+            <span>타이거즈</span>
+          </a>
+          <a class="cardbtn" data-url="https://www.ticketbay.co.kr/">
+            <span class="logo">B</span>
+            <span>티켓베이</span>
+          </a>
+        </div>
+        <div style="margin-top:12px">
+          <button id="installBtn" class="btn" style="display:none">안드로이드에 설치</button>
+        </div>
+      </section>
+
+      <!-- TOOLS -->
+      <section class="section" data-screen="tools" style="display:none">
+        <h2>도구</h2>
+        <div class="grid2">
+          <div>
+            <h3 style="margin:0 0 8px 0">계산기</h3>
+            <div class="grid2">
+              <input id="calc-a" class="input" placeholder="A">
+              <input id="calc-b" class="input" placeholder="B">
+            </div>
+            <div style="margin:8px 0">
+              <select id="calc-op" class="input" style="appearance:none">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+              </select>
+            </div>
+            <button id="calc-run" class="btn">계산</button>
+            <div id="calc-out" class="result">결과가 여기에 표시됩니다</div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px 0">이익 계산기</h3>
+            <input id="profit-buy" class="input" placeholder="매입가">
+            <input id="profit-sell" class="input" placeholder="판매가" style="margin-top:8px">
+            <input id="profit-fee" class="input" placeholder="수수료/기타 비용" style="margin-top:8px">
+            <button id="profit-run" class="btn" style="margin-top:8px">계산</button>
+            <div id="profit-out" class="result">이익/ROI가 여기에 표시됩니다</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AVERAGE PRICE -->
+      <section class="section" data-screen="avg" style="display:none">
+        <h2>평균 시세</h2>
+        <input id="avg-q" class="input" placeholder="예: KBO 유니폼 자이언츠 레플리카">
+        <button id="avg-run" class="btn" style="margin-top:8px">검색</button>
+        <div id="avg-out" class="result">검색 결과 카드가 여기에 표시됩니다</div>
+        <small>※ 현재는 예시 응답입니다. 실제 평균 시세 연동은 추후 API/AI 연결로 확장 가능합니다.</small>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <div class="tab active" data-tab="home">홈</div>
+      <div class="tab" data-tab="tools">도구</div>
+      <div class="tab" data-tab="avg">평균 시세</div>
+    </nav>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
